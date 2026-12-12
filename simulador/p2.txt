@@ -1,0 +1,24 @@
+pinza congelar on
+Actuador congelado: deja de avanzar y su contador no cambia
+> pinza estado
+Posicion 80.00 mm, consigna 80.00 mm, corriente 40 mA, fuerza 0.00 N
+Objeto de 40.0 mm y 10.0 N/mm. Sensor normal. Modelo CONGELADO, contador 16
+Bus: 110805 consignas recibidas, 115109 medidas enviadas, 0 escrituras rechazadas
+> pinza congelar off
+Actuador en marcha
+> pinza estado
+Posicion 80.00 mm, consigna 80.00 mm, corriente 40 mA, fuerza 0.00 N
+Objeto de 40.0 mm y 10.0 N/mm. Sensor normal. Modelo en marcha, contador 40
+Bus: 111089 consignas recibidas, 120309 medidas enviadas, 0 escrituras rechazadas
+> pinza congelar off
+Actuador en marcha
+> pinza sensor normal
+Sensor de fuerza normal
+> pinza objeto 40 2
+Objeto de 40.0 mm y 2.0 N/mm
+> pinz  a panel off
+> pinza estado
+Posicion 80.00 mm, consigna 80.00 mm, corriente 40 mA, fuerza 0.00 N
+Objeto de 40.0 mm y 2.0 N/mm. Sensor normal. Modelo en marcha, contador 81
+Bus: 115804 consignas recibidas, 125024 medidas enviadas, 0 escrituras rechazadas
+> 
