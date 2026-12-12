@@ -1,0 +1,21 @@
+# Las opciones declaradas en un Kconfig.projbuild aparecen en el nivel superior
+# del menu de configuracion y se convierten en macros CONFIG_...
+
+menu "SEyTR - Placa del control"
+
+    config PINZA_SIMULAR_EN_ESTA_PLACA
+        bool "Simular la pinza en esta placa"
+        default n
+        help
+            Desactivada, este proyecto es el control de una pinza real, y el
+            de la placa 1 cuando la pinza la simula otra placa (proyecto
+            simulador, hardware en el lazo).
+
+            Activada, la pinza simulada corre tambien en esta placa: en el
+            nucleo 0, con el segundo controlador I2C y su propia salida PWM.
+            Hacen falta los pines del bloque del simulador de main/pines.h y
+            los puentes del README. Los tiempos que mide el control incluyen
+            entonces lo que la simulacion comparte con el (memoria, buses e
+            interrupciones).
+
+endmenu

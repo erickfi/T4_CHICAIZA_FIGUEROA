@@ -1,0 +1,66 @@
+# Las opciones declaradas en un Kconfig.projbuild aparecen en el nivel superior
+# del menu de configuracion y se convierten en macros CONFIG_... Los pines no
+# estan aqui: estan en el main/pines.h de cada proyecto.
+#
+# Este menu aparece tambien en el proyecto del controlador, porque incluye el
+# componente. Alli solo se usa con la opcion de simular la pinza en esa placa.
+#
+# Todas las cifras del modelo son decisiones del ejemplo, no datos de una
+# pinza real.
+
+menu "SEyTR - Pinza simulada"
+
+    config SIM_ANCHURA_OBJETO_MM
+        int "Anchura del objeto al arrancar, en mm"
+        range 0 79
+        default 40
+        help
+            La apertura a la que las mordazas tocan el objeto. 0 es sin
+            objeto. Se cambia en marcha con el comando pinza objeto.
+
+    config SIM_RIGIDEZ_OBJETO
+        int "Rigidez del objeto al arrancar, en N/mm"
+        range 1 200
+        default 2
+        help
+            Cuantos newton hace falta apretar para comprimir el objeto un
+            milimetro. Un objeto blando tiene poca rigidez y uno duro, mucha.
+            Se cambia en marcha con el comando pinza objeto.
+
+    config SIM_RIGIDEZ_POSICION
+        int "Rigidez del lazo de posicion del actuador, en N/mm"
+        range 1 200
+        default 20
+        help
+            Cuanta fuerza hace el actuador por cada milimetro que le falta
+            para llegar a la consigna, cuando algo le impide llegar.
+
+    config SIM_FUERZA_MOTOR_MAX_N
+        int "Fuerza maxima del actuador, en N"
+        range 1 100
+        default 30
+
+    config SIM_VELOCIDAD_MAX_MM_S
+        int "Velocidad maxima de las mordazas, en mm/s"
+        range 1 500
+        default 50
+
+    config SIM_CORRIENTE_VACIO_MA
+        int "Corriente con las mordazas paradas y sin apretar, en mA"
+        range 0 500
+        default 40
+
+    config SIM_CORRIENTE_POR_N_MA
+        int "Corriente por cada newton de fuerza del actuador, en mA"
+        range 1 200
+        default 25
+
+    config SIM_ROZAMIENTO_N
+        int "Fuerza de rozamiento al moverse, en N"
+        range 0 20
+        default 1
+        help
+            La fuerza que hace el actuador para mover las mordazas en vacio.
+            Por ella sube la corriente aunque no haya contacto.
+
+endmenu

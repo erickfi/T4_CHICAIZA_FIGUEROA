@@ -1,0 +1,16 @@
+# Valores de partida del proyecto. Este fichero se escribe a mano y se versiona.
+# sdkconfig lo genera la herramienta y no se versiona.
+
+# Sin esto, el destino de compilacion por omision no es el de la asignatura.
+CONFIG_IDF_TARGET="esp32s3"
+
+# Frecuencia del tick del planificador. A 1000 Hz el tick dura 1 ms. Es la
+# frecuencia de todos los proyectos de la asignatura.
+CONFIG_FREERTOS_HZ=1000
+
+# Estadisticas de ejecucion de FreeRTOS, con esp_timer como reloj (1 us). Las
+# usa el comando ctrl tiempos para medir el tiempo de CPU de cada tarea. El
+# contador de 64 bits no da la vuelta: con 32 la daria cada 71 minutos.
+CONFIG_FREERTOS_GENERATE_RUN_TIME_STATS=y
+CONFIG_FREERTOS_RUN_TIME_STATS_USING_ESP_TIMER=y
+CONFIG_FREERTOS_RUN_TIME_COUNTER_TYPE_U64=y

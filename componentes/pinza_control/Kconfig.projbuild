@@ -1,0 +1,88 @@
+# Las opciones declaradas en un Kconfig.projbuild aparecen en el nivel superior
+# del menu de configuracion y se convierten en macros CONFIG_... Los pines no
+# estan aqui: estan en controlador/main/pines.h. Los periodos y las
+# prioridades, en tareas_control.h.
+#
+# Todas las cifras son decisiones del ejemplo, no datos de una pinza real.
+
+menu "SEyTR - Control de la pinza"
+
+    config PINZA_FUERZA_OBJETIVO_N
+        int "Fuerza de apriete al arrancar, en N"
+        range 1 14
+        default 5
+        help
+            La fuerza con la que la pinza aprieta el objeto. Se cambia en
+            marcha con el comando ctrl fuerza.
+
+    config PINZA_FUERZA_MAX_N
+        int "Fuerza maxima admisible, en N"
+        range 2 19
+        default 15
+        help
+            Si la fuerza medida la supera, la pinza deja de cerrar en ese
+            mismo ciclo del lazo (requisito RT1).
+
+    config PINZA_CORRIENTE_MAX_MA
+        int "Corriente maxima admisible, en mA"
+        range 100 2000
+        default 450
+        help
+            Segunda proteccion, por si el sensor de fuerza falla: si la
+            corriente del actuador la supera, la pinza tambien deja de cerrar.
+
+    config PINZA_FUERZA_CONTACTO_DN
+        int "Fuerza que indica contacto, en decimas de newton"
+        range 1 50
+        default 5
+        help
+            Al cerrar, la pinza da el objeto por tocado cuando la fuerza
+            medida llega a este valor o la corriente a la de contacto.
+
+    config PINZA_CORRIENTE_CONTACTO_MA
+        int "Corriente que indica contacto, en mA"
+        range 50 1000
+        default 90
+
+    config PINZA_VELOCIDAD_APROX_MM_S
+        int "Velocidad de aproximacion al objeto, en mm/s"
+        range 1 50
+        default 20
+
+    config PINZA_GANANCIA_UM_POR_N
+        int "Ganancia del lazo de fuerza, en micrometros por newton y ciclo"
+        range 1 1000
+        default 100
+        help
+            Cuanto se mueve la consigna en cada ciclo por cada newton de
+            error de fuerza. Mas ganancia llega antes a la fuerza objetivo,
+            pero con objetos rigidos puede oscilar.
+
+    config PINZA_ERRORES_PARA_FALLO
+        int "Ciclos seguidos sin respuesta del actuador para declarar fallo"
+        range 1 20
+        default 3
+
+    config PINZA_PLAZO_I2C_MS
+        int "Plazo de cada transaccion I2C, en milisegundos"
+        range 1 50
+        default 4
+        help
+            Una lectura y una escritura por ciclo: en el peor caso, el doble
+            de este plazo. Tiene que caber, con la lectura del ADC, en el
+            plazo de RT1, 10 ms.
+
+    config PINZA_COMANDOS_DE_PRUEBA
+        bool "Incluir los comandos de prueba"
+        default n
+        help
+            Compila el codigo de prueba del control: el comando prueba
+            bloquear <ms>, que hace que el lazo ocupe el procesador para ver
+            actuar al vigilante, y la comprobacion que lo atiende dentro del
+            lazo.
+
+            Desactivada, ese codigo no se compila: el programa no lleva el
+            comando que cuelga el lazo a proposito. Es la compilacion que se
+            pone en servicio y con la que se miden los tiempos de respuesta.
+
+endmenu
