@@ -1,4 +1,4 @@
-/* pines.h - los pines de la placa que simula la pinza, en un solo sitio.
+pin/* pines.h - los pines de la placa que simula la pinza, en un solo sitio.
  *
  * Cada número de pin se escribe aquí y en ningún otro fichero de código, y la
  * tabla de pines del README tiene que decir lo mismo que este fichero.
