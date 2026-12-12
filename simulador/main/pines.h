@@ -17,9 +17,9 @@
 
 /* El bus I2C, que se une al de la placa del control: SDA con SDA, SCL con
  * SCL y masa con masa. Aquí el ESP32-S3 hace de esclavo. */
-#define PIN_SDA         GPIO_NUM_NC
-#define PIN_SCL         GPIO_NUM_NC
+#define PIN_SDA         GPIO_NUM_8
+#define PIN_SCL         GPIO_NUM_9
 
 /* La salida PWM que hace de sensor de fuerza. Va al filtro RC, y la tensión
  * del condensador, a la entrada analógica de la placa del control. */
-#define PIN_FUERZA      GPIO_NUM_NC
+#define PIN_FUERZA      GPIO_NUM_4

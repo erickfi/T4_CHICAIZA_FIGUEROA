@@ -19,19 +19,19 @@
 /* ---- El control de la pinza --------------------------------------------- */
 
 /* El bus I2C hacia el controlador del actuador. */
-#define PIN_SDA         GPIO_NUM_NC
-#define PIN_SCL         GPIO_NUM_NC
+#define PIN_SDA         GPIO_NUM_8
+#define PIN_SCL         GPIO_NUM_9
 
 /* La entrada analógica del sensor de fuerza. Tiene que ser un pin del ADC1:
  * en el ESP32-S3, del GPIO1 al GPIO10. */
-#define PIN_FUERZA      GPIO_NUM_NC
+#define PIN_FUERZA      GPIO_NUM_4
 
 /* El pulsador que abre y cierra la pinza, entre el pin y masa. El programa
  * activa la resistencia de pull-up interna: suelto se lee 1 y pulsado, 0. */
-#define PIN_PULSADOR    GPIO_NUM_NC
+#define PIN_PULSADOR    GPIO_NUM_5
 
 /* El LED de alarma, con su resistencia, entre el pin y masa. */
-#define PIN_ALARMA      GPIO_NUM_NC
+#define PIN_ALARMA      GPIO_NUM_6
 
 /* ---- La pinza simulada en esta placa ------------------------------------ */
 
