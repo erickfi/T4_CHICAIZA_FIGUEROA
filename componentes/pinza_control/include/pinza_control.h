@@ -1,3 +1,4 @@
+
 /* pinza_control.h - el control de la pinza con control de fuerza.
  *
  * Es el sistema que se diseña y se analiza. Habla con una pinza que tiene su
@@ -12,6 +13,7 @@
 #pragma once
 
 #include <stddef.h>
+#include <stdint.h>
 #include "consola.h"
 #include "driver/gpio.h"
 #include "esp_err.h"
@@ -29,6 +31,11 @@ typedef struct {
 /* Crea lo que comparten las tareas y después las tareas. Devuelve un error,
  * y escribe por qué, si falta algo: un pin, el bus o la calibración del ADC. */
 esp_err_t pinza_control_iniciar(const pinza_control_config_t *cfg);
+
+/* Taller 4 - P1.
+ * Comunica al componente la pila asignada a la consola, en bytes.
+ * Se llama antes de iniciar la consola para utilizarla en ctrl pila. */
+void pinza_control_configurar_pila_consola(uint32_t pila);
 
 /* Las órdenes del operario y los comandos para observar y medir. */
 extern const consola_comando_t pinza_control_comandos[];

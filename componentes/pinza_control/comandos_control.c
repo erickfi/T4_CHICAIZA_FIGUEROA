@@ -1,3 +1,4 @@
+
 /* comandos_control.c - los comandos de la consola para el control de la pinza.
  *
  * La consola no toca la pinza: envía órdenes al lazo por su cola, y lee el
@@ -11,6 +12,8 @@
 #include "apriete.h"
 #include "esp_timer.h"
 #include "estado.h"
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
 #include "ordenes.h"
 #include "requisitos.h"
 #include "sdkconfig.h"
@@ -18,6 +21,16 @@
 #include "telemetria.h"
 #include "tiempos.h"
 #include "vigilante.h"
+
+/* Taller 4 - P1.
+ * La pila de la consola la decide el proyecto que utiliza el componente.
+ * Se configura antes de arrancar la tarea de la consola. */
+static uint32_t pila_consola;
+
+void pinza_control_configurar_pila_consola(uint32_t pila)
+{
+    pila_consola = pila;
+}
 
 static void enviar(tipo_orden_t tipo, float valor)
 {
@@ -168,15 +181,75 @@ static void cmd_tiempos(const char *args)
     printf("Suma de max/periodo de las tres periodicas: %.2f %%\n", 100.0 * u);
 }
 
+/* ---- Taller 4 - P1: medida de la pila ------------------------------------ */
+
+/* Consulta la marca de agua de una tarea y calcula la mayor cantidad
+ * de pila utilizada desde su creación.
+ *
+ * En ESP-IDF, tanto la pila asignada como la marca de agua se expresan
+ * en bytes. Las tareas del control permanecen creadas durante toda
+ * la ejecución del programa. */
+static void linea_pila(const char *nombre, uint32_t asignada)
+{
+    TaskHandle_t tarea = xTaskGetHandle(nombre);
+
+    if (tarea == NULL) {
+        printf("  %-11s tarea no encontrada\n", nombre);
+        return;
+    }
+
+    if (asignada == 0) {
+        printf("  %-11s pila asignada no configurada\n", nombre);
+        return;
+    }
+
+    UBaseType_t libre = uxTaskGetStackHighWaterMark(tarea);
+
+    /* Evita calcular una diferencia sin sentido si la configuración
+     * no coincide con la pila de la tarea consultada. */
+    if (libre > asignada) {
+        printf("  %-11s revisar pila asignada\n", nombre);
+        return;
+    }
+
+    uint32_t usada = asignada - (uint32_t)libre;
+    double margen = 100.0 * (double)libre / asignada;
+
+    printf("  %-11s %9lu %12lu %12lu %8.1f %%\n",
+           nombre,
+           (unsigned long)asignada,
+           (unsigned long)libre,
+           (unsigned long)usada,
+           margen);
+}
+
+/* Se ejecuta desde la consola, fuera de las tareas periódicas.
+ * No modifica prioridades, periodos ni tamaños de pila. */
+static void cmd_pila(const char *args)
+{
+    (void)args;
+
+    printf("Uso de pila desde el arranque (bytes):\n");
+    printf("  %-11s %9s %12s %12s %10s\n",
+           "Tarea", "Asignada", "Min. libre", "Max. usada", "Margen");
+
+    linea_pila("vigilante", PILA_VIGILANTE);
+    linea_pila("apriete", PILA_APRIETE);
+    linea_pila("telemetria", PILA_TELEMETRIA);
+    linea_pila("pulsador", PILA_PULSADOR);
+    linea_pila("consola", pila_consola);
+}
+
 const consola_comando_t pinza_control_comandos[] = {
     { "cerrar", NULL, "Cierra la pinza y aprieta el objeto", cmd_cerrar },
     { "abrir", NULL, "Abre la pinza", cmd_abrir },
-    { "fuerza", "<N>", "Cambia la fuerza de apriete", cmd_fuerza },
     { "reconocer", NULL, "Sale de FALLO. La pinza queda quieta", cmd_reconocer },
+    { "fuerza", "<N>", "Cambia la fuerza de apriete", cmd_fuerza },
     { "estado", NULL, "Modo, fuerza, posicion, consigna, corriente y alarma", cmd_estado },
     { "telemetria", "on|off", "Escribe el estado cada 100 ms", cmd_telemetria },
     { "medidas", "[borrar]", "Tiempos medidos de RT1 a RT5", cmd_medidas },
     { "tiempos", "[borrar]", "Tiempo de CPU por activacion de cada tarea", cmd_tiempos },
+    { "pila", NULL, "Pila asignada, minima libre, maxima usada y margen", cmd_pila },
 };
 
 const size_t pinza_control_n_comandos =

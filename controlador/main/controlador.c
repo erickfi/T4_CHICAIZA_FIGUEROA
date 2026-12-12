@@ -1,3 +1,4 @@
+
 /* controlador.c - la placa del control de la pinza.
  *
  * Arranca el control con los pines de pines.h y pone sus comandos en la
@@ -99,6 +100,12 @@ void app_main(void)
         .nucleo = NUCLEO_CONSOLA,
         .pila = PILA_CONSOLA,
     };
+
+    /* Taller 4 - P1.
+     * El comando ctrl pila necesita conocer la pila asignada a la consola.
+     * Se comunica antes de arrancar la tarea. */
+    pinza_control_configurar_pila_consola(cc.pila);
+
     ESP_ERROR_CHECK(consola_iniciar(&cc));
     printf("Control de la pinza en marcha%s. help lista los comandos.\n",
 #if CONFIG_PINZA_SIMULAR_EN_ESTA_PLACA
